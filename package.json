@@ -1,0 +1,13 @@
+{
+  "name": "monster-arena",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "start": "node server/app.js"
+  },
+  "dependencies": {
+    "cookie-parser": "1.4.7",
+    "express": "^5.1.0"
+  }
+}

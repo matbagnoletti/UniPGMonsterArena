@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monster Arena</title>
+    <!-- Con defer il browser scarica gli script mentre legge l'HTML.
+         Li esegue in ordine dopo aver costruito il DOM, così record.js è pronto
+         quando lo script della pagina chiama loadRecord(). -->
+    <script src="js/record.js" defer></script>
+    <script src="js/index.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;family=Inter:wght@400;600;800&amp;display=swap"> <!-- font Inter -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="arena-page">
+    <main class="arena">
+        <header class="arena-header">
+            <h1>Monster Arena</h1>
+        </header>
+        <p class="record" aria-live="polite" aria-atomic="true">Record globale <span id="record">—</span></p>
+        <form id="start-form" class="start-form">
+            <label for="player-name">Nome del giocatore</label>
+            <input id="player-name" name="name" type="text" maxlength="30" required>
+            <button type="submit" disabled>Inizia partita</button>
+            <span id="start-msg" role="status" hidden></span>
+        </form>
+    </main>
+</body>
+</html>

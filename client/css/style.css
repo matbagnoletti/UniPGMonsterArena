@@ -1,0 +1,382 @@
+/* Colori dell'interfaccia */
+:root {
+    --background: #f3f4f7;
+    --surface: #ffffff;
+    --control: #eceef3;
+    --text: #16181d;
+    --secondary: #4f5562;
+    --accent: #2a66cf;
+    --accent-text: #ffffff;
+    --game-frame: #a8c6f8;
+    --game-health: #20804b;
+    --game-art: #edf8ee;
+    --game-danger: #bf3029;
+    --game-danger-secondary: rgba(255, 177, 171, 0.22);
+    --font-mono: "Geist Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, "Inter Variable", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.arena-page {
+    background-image: url("../img/arena-background.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+code,
+pre,
+kbd,
+samp,
+#player-name {
+    font-family: var(--font-mono), monospace;
+}
+
+.arena {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 36rem;
+    min-height: 100vh;
+    margin: auto;
+    padding: 2rem 1.25rem 3.75rem;
+}
+
+.arena-header {
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+label {
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.record,
+.start-form {
+    background: var(--surface);
+    border-radius: 0.75rem;
+}
+
+.record {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: var(--secondary);
+    font-size: 0.9375rem;
+}
+
+#record {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.start-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+input,
+button {
+    min-height: 2.875rem;
+    padding: 0.625rem 0.875rem;
+    border: 0;
+    background: var(--control);
+    color: var(--text);
+    font: inherit;
+}
+
+input {
+    border-radius: 0.625rem;
+}
+
+button {
+    cursor: pointer;
+}
+
+.start-form button {
+    align-self: flex-start;
+    min-height: 2.125rem;
+    margin-top: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.start-form button:disabled {
+    background: var(--control);
+    color: var(--secondary);
+    cursor: default;
+}
+
+input:focus,
+button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 36rem) {
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+.game-header,
+.game-scene,
+.game-stats,
+.game-meter {
+    display: flex;
+    align-items: center;
+}
+
+.game-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.game-header h1 {
+    font-size: 1.75rem;
+}
+
+.game-label {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.game-value {
+    color: var(--text);
+    font-family: var(--font-mono), monospace;
+    font-variant-numeric: tabular-nums;
+    margin-left: .5em;
+}
+
+.game-value.game-stat-gain {
+    color: var(--game-health);
+}
+
+.game-value.game-stat-loss {
+    color: var(--game-danger);
+}
+
+.game-scene {
+    gap: 1.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: var(--surface);
+}
+
+.game-scene h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+.game-art {
+    display: flex;
+    flex: 0 0 9rem;
+    min-height: 9rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: var(--game-art);
+}
+
+.game-art img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.game-stats {
+    gap: 0.875rem;
+}
+
+.game-stat {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.875rem;
+    border: 0.1875rem solid var(--game-frame);
+    border-right-width: 0.375rem;
+    border-bottom-width: 0.375rem;
+    background: var(--surface);
+}
+
+.game-meter {
+    justify-content: space-between;
+    gap: 0.375rem;
+    margin: 0 0 0.5rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.game-stat progress {
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    accent-color: var(--accent);
+}
+
+#game-hp {
+    accent-color: var(--game-health);
+}
+
+.game-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.game-actions button,
+.arena > #quit {
+    max-width: 100%;
+    min-height: 2.125rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.game-actions button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+}
+
+#attack:not(:disabled) {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.game-action-detail {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.game-actions button:disabled {
+    border-color: transparent;
+    background: var(--control);
+    color: var(--secondary);
+    cursor: default;
+}
+
+.arena > #quit {
+    align-self: flex-end;
+    color: var(--game-danger);
+    border: 1px solid var(--game-danger);
+}
+
+.arena > #quit:hover:not(:disabled) {
+    background-color: var(--game-danger-secondary);
+}
+
+@media (max-width: 28rem) {
+    .arena-page {
+        background-position: 30% center;
+    }
+
+    .game-scene {
+        gap: 0.75rem;
+    }
+
+    .game-art {
+        flex-basis: 7rem;
+        min-height: 7rem;
+    }
+
+    .game-stat {
+        padding: 0.625rem;
+    }
+}
+
+#game-turn {
+    background: var(--surface);
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.875rem;
+}
+
+#game-message {
+    text-align: left;
+}
+
+#game-message.game-turn-positive {
+    color: var(--game-health);
+    font-family: var(--font-mono), monospace;
+}
+
+#game-counter-message {
+    margin-top: 0.25rem;
+    text-align: right;
+    color: var(--game-danger);
+    font-family: var(--font-mono), monospace;
+}
+
+.arena-page .game-header .game-label,
+#game-result a {
+    color: var(--text);
+}
+
+/* animazione shake del mostro quando viene colpito dal player */
+@keyframes badguy-shake {
+    0%, 100% { transform: translateX(0); }
+    30% { transform: translateX(0.45rem); }
+    60% { transform: translateX(-0.12rem); }
+}
+
+@keyframes go-right {
+    from { transform: translateX(-0.5rem); }
+    to { transform: translateX(0); }
+}
+
+@keyframes go-left {
+    from { transform: translateX(0.5rem); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .game-art img.game-monster-hit {
+        animation: badguy-shake 260ms ease-out;
+    }
+
+    #game-turn.game-turn-animate #game-message {
+        animation: go-right 240ms ease-out;
+    }
+
+    #game-turn.game-turn-animate #game-counter-message:not([hidden]) {
+        animation: go-left 240ms ease-out;
+    }
+}
